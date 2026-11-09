@@ -24,13 +24,15 @@ The **worktree root** — read from `CLAUDE.md`, else `../.worktrees/` beside th
 
 Scratch files — stubs, logs, screenshots, throwaway scripts — live in `.scratch/` inside the worktree, so removing the worktree removes them. List `.scratch/` in the repo's `info/exclude` if it is not there yet; `git rev-parse --git-common-dir` finds it, and every worktree shares it.
 
-Announce the `Sizing:` line when you cut the slices yourself, then a table of the ordered slices — one row each, whether they came from ticket files or the conversation — and start. `Plan` is five words at most, plain English; `Depends on` gives slice numbers or `—`. Add a `Repos` column only when the run touches more than one repo.
+Announce the `Sizing:` line when you cut the slices yourself, then a table of the ordered slices — one row each, whether they came from ticket files or the conversation — and start. `Plan` is five words at most, plain English; `Depends on` gives slice numbers or `—`. Add a `Repos` column only when the run touches more than one repo. `Status` is one emoji: ⬜ not started · 🔨 building (a worker holds it) · 🔍 validating · ⏳ built, QA pending · ✅ landed on the branch · ⛔ blocked or parked. The `Landing:` line under the table tracks the branch: ⬜, then `🔀 landing`, then `✅ landed`. Re-post the table whenever a slice changes status.
 
 ```
-| # | Plan                        | Model  | Depends on |
-|---|-----------------------------|--------|------------|
-| 1 | Store lookups in cache      | sonnet | —          |
-| 2 | Show cached result on card  | opus   | 1          |
+| # | Status | Plan                        | Model  | Depends on |
+|---|--------|-----------------------------|--------|------------|
+| 1 | ✅     | Store lookups in cache      | sonnet | —          |
+| 2 | 🔨     | Show cached result on card  | opus   | 1          |
+
+Landing: ⬜
 ```
 
 ## 2. Run the slices
@@ -47,7 +49,7 @@ An emulator, a device, a fixed port are **exclusive**: a slice holds one until i
 
 ## 3. Land
 
-When the last slice is green, **land** the branch:
+When the last slice is green, **land** the branch — re-post the table with `Landing: 🔀 landing`, then `✅ landed` once the fast-forward lands:
 
 1. Merge the **default branch** into `ship/<slug>` **inside the worktree**. It moved while you worked, so expect real conflicts; they are yours to resolve here, where a bad merge costs nothing.
 2. Verify green again.
