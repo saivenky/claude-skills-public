@@ -1,6 +1,6 @@
 ---
 name: science-backed
-description: Use when recommendations should be grounded in scientific evidence — enforces peer-reviewed research first, credible sources as fallback
+description: Use when recommendations should be grounded in scientific evidence — enforces tier list of credible sources
 ---
 
 When making recommendations that depend on evidence:

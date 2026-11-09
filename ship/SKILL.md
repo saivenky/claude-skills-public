@@ -24,7 +24,14 @@ The **worktree root** — read from `CLAUDE.md`, else `../.worktrees/` beside th
 
 Scratch files — stubs, logs, screenshots, throwaway scripts — live in `.scratch/` inside the worktree, so removing the worktree removes them. List `.scratch/` in the repo's `info/exclude` if it is not there yet; `git rev-parse --git-common-dir` finds it, and every worktree shares it.
 
-Announce the `Sizing:` line when you cut the slices yourself, then the ordered slices and the model tier for each, and start.
+Announce the `Sizing:` line when you cut the slices yourself, then a table of the ordered slices — one row each, whether they came from ticket files or the conversation — and start. `Plan` is five words at most, plain English; `Depends on` gives slice numbers or `—`. Add a `Repos` column only when the run touches more than one repo.
+
+```
+| # | Plan                        | Model  | Depends on |
+|---|-----------------------------|--------|------------|
+| 1 | Store lookups in cache      | sonnet | —          |
+| 2 | Show cached result on card  | opus   | 1          |
+```
 
 ## 2. Run the slices
 
@@ -45,9 +52,16 @@ When the last slice is green, **land** the branch:
 1. Merge the **default branch** into `ship/<slug>` **inside the worktree**. It moved while you worked, so expect real conflicts; they are yours to resolve here, where a bad merge costs nothing.
 2. Verify green again.
 3. Land on the default branch as a strict fast-forward. Rejection means it moved again: re-merge, verify green, retry.
-4. Remove the worktree.
+4. Remove the worktree and delete the merged `ship/<slug>` branch.
 5. Bounce whatever runs the code — restart the server, reinstall the app — so the EM can watch it live. The repo tells you how.
+6. **Clean up** everything the feature opened, whether you or a subagent started it:
+   - worktrees and branches already merged into the default branch — `git worktree list`, `git branch --merged`; prototype or scratch worktrees whose verdict has been folded in go too
+   - dev and test servers, stubs, and prototype servers — stop them and confirm their ports no longer answer
+   - emulators booted for QA — shut them down (`adb -s <serial> emu kill`) unless another session holds them
+   - scratch databases and temp files left outside the worktree, which every slice's report lists
 
-A blocked run leaves its worktree standing.
+   Leave nothing running that the EM did not ask to keep. Anything you could not stop, or chose to keep, goes in the final report with the reason.
 
-In the final report, "what stands between here and prod" names migrations, config, rollout order, and anything unverified.
+A blocked run leaves its worktree standing, and the servers and emulators that its QA still needs. Everything else is cleaned up.
+
+In the final report, "what stands between here and prod" names migrations, config, rollout order, and anything unverified. A "cleaned up" line lists what was torn down and anything left running.

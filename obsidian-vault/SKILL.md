@@ -3,8 +3,6 @@ name: obsidian-vault
 description: Load Obsidian vault context from any project. Reads vault conventions and enables read/write access.
 ---
 
-# Obsidian Vault
-
 Read `~/.claude/CLAUDE.md` for a `Vault: ~/path` line.
 
 **Found:** Read `{vault}/CLAUDE.md` as authoritative context. You can now read/write vault files per those conventions.
