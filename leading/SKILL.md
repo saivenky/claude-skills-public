@@ -47,6 +47,8 @@ A subagent starts blank, so a brief carries everything the item needs and nothin
 
 **Size the model to the item.** Opus when the work turns on **taste** — copy, prompt text, UI, anything a check cannot vouch for. Sonnet for everything else.
 
+**Research into code** — how a repo is built, what it does, which library to use — briefs by [`CODING.md`](CODING.md).
+
 ## The return shape
 
 Demand the same four-part report from every subagent, so what comes back is thin:
