@@ -51,9 +51,9 @@ An emulator, a device, a fixed port are **exclusive**: a slice holds one until i
 
 When the last slice is green, **land** the branch — re-post the table with `Landing: 🔀 landing`, then `✅ landed` once the fast-forward lands:
 
-1. Merge the **default branch** into `ship/<slug>` **inside the worktree**. It moved while you worked, so expect real conflicts; they are yours to resolve here, where a bad merge costs nothing.
+1. Rebase `ship/<slug>` onto the **default branch** **inside the worktree** — never merge; history stays linear. It moved while you worked, so expect real conflicts; they are yours to resolve here, where a bad rebase costs nothing.
 2. Verify green again.
-3. Land on the default branch as a strict fast-forward. Rejection means it moved again: re-merge, verify green, retry.
+3. Land on the default branch as a strict fast-forward. Rejection means it moved again: re-rebase, verify green, retry.
 4. Remove the worktree and delete the merged `ship/<slug>` branch.
 5. Bounce whatever runs the code — restart the server, reinstall the app — so the EM can watch it live. The repo tells you how.
 6. **Clean up** everything the feature opened, whether you or a subagent started it:
