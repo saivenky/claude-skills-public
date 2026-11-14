@@ -1,6 +1,6 @@
 # Slicing
 
-How many slices a feature gets, and where to cut them. Both `/to-tickets` and `/ship` cut by this file. The cutter decides the size alone — no one is asked — and records the call so the user can overturn it.
+How many slices a feature gets, and where `/ship` cuts them. The cutter decides the size alone — no one is asked — and records the call so the user can overturn it.
 
 ## 1. Rate the feature
 
@@ -20,7 +20,8 @@ These numbers are provisional — tune them after the next few runs.
 
 - Cut one slice per user-visible **behaviour**. Each slice carries the docs and tests for its behaviour, so every slice is a behaviour.
 - More behaviours than budget → group related behaviours into one slice until the count fits. The budget wins.
-- A prefactor lands inside the slice that needs it, as that slice's first step, and counts toward the budget like any other work in it.
+- Make the change easy, then make the easy change: a **prefactor** lands inside the slice that needs it, as that slice's first step, and counts toward the budget like any other work in it.
+- A **wide refactor** is the one exception to behaviour slices. It is one mechanical change — rename a column, retype a shared symbol — whose blast radius breaks call sites across the codebase, so no behaviour slice can land it green. Cut it **expand–contract**: an expand slice adds the new form beside the old; migrate slices move call sites over in batches sized by blast radius (per package or directory), each depending on the expand; a contract slice deletes the old form and depends on every batch. The old form keeps each batch green. A batch that cannot go green alone folds into its neighbour.
 
 ## 3. Respect the ceiling
 
@@ -35,6 +36,6 @@ Sizing: medium — budget 2–3, cut 3.
 Sizing: large — budget 4–6, cut 7; the sync slice crossed the ceiling (~1,200 lines).
 ```
 
-Put it where the user sees the breakdown: the ticket index when tickets are written, the announcement when `/ship` cuts from the conversation.
+Put it in the `/ship` announcement, above the slice table.
 
-The cut is done when the line is recorded, the count is within budget or the overage is explained, and every slice is a behaviour.
+The cut is done when the line is recorded, the count is within budget or the overage is explained, and every slice is a behaviour or an expand–contract step.
