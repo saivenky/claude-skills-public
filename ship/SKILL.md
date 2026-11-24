@@ -1,6 +1,6 @@
 ---
 name: ship
-description: "Ship the feature grilled or planned in this conversation — unattended, one slice at a time in its own worktree, landing on the default branch."
+description: "Ship the feature grilled or planned in this conversation — unattended, independent slices side by side in their own worktrees, landing on the default branch."
 disable-model-invocation: true
 ---
 
@@ -39,7 +39,11 @@ Landing: ⬜
 
 ## 2. Run the slices
 
-Take slices in dependency order, **one at a time**, in the worktree. A worker that reports running out of context or being compacted held a slice too big for one window: split that slice in two and dispatch each half fresh. Each slice's brief adds to leading's: "Implement this slice with `/implement`. Land it **green**, then commit to the current branch. If you cannot go green, report why instead of committing. Put scratch files in the worktree's `.scratch/`, and list anything you left outside it."
+Start every slice whose dependencies are done, all in one message, up to the **cap**: 3 at once, or the lower number the repo's `CLAUDE.md` or skill sets. The cap protects the machine's memory, CPU and disk. When a slice finishes, start the next ready one. Two ready slices that change the same files still run one after the other.
+
+When slices run side by side, each gets its own worktree, branched from `ship/<slug>` at `<worktree-root>/<repo>-<slug>-<n>`. When it is green, rebase it onto `ship/<slug>`, fast-forward `ship/<slug>` to it, then remove its worktree and branch. A lone slice works in the main worktree as before.
+
+A worker that reports running out of context or being compacted held a slice too big for one window: split that slice in two and dispatch each half fresh. Each slice's brief adds to leading's: "Implement this slice with `/implement`. Land it **green**, then commit to the current branch. If you cannot go green, report why instead of committing. Put scratch files in the worktree's `.scratch/`, and list anything you left outside it."
 
 An emulator, a device, a fixed port are **exclusive**: a slice holds one until it lands; a UI worktree takes its own port. Other sessions share them too — the repo's `CLAUDE.md`, or a skill it points to, names each one and how to lock it. When one is busy, the slice still builds, runs every check that does not need it, and reports the QA still pending. Hold that slice as **built, QA pending**, and once the resource frees, dispatch just the QA. QA is done only when it passes on that resource.
 
@@ -47,7 +51,7 @@ An emulator, a device, a fixed port are **exclusive**: a slice holds one until i
 
 - run green in the worktree yourself
 - check the diff against the acceptance criteria, and that tests exercise the behaviour rather than restate it — brief a subagent for this and take back a thin verdict; read the diff yourself only for taste work
-- exercise it end-to-end when the slice is user-visible
+- exercise it end-to-end when the slice is user-visible, the cheapest way that proves it, as the repo's `CLAUDE.md` or skill describes
 
 ## 3. Land
 
