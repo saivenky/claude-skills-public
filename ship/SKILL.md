@@ -14,6 +14,8 @@ Read [`leading`](../leading/SKILL.md) before anything else and follow it; this f
 
 The feature is the one grilled or planned in **this conversation**. Read [`SLICING.md`](SLICING.md) and cut its **vertical slices** from the conversation by it. Nothing in context to ship — say so in one line and stop.
 
+**Prototype first.** If any slice changes what the user sees, this conversation must include a prototype the user has reacted to: a `/prototype` run, or a link to one. If it has none, stop before making a worktree and say only: "This changes the UI and has no prototype. Run `/prototype` first, or `/ship no prototype` to go without one." Skip this check when the `/ship` arguments say no prototype is needed, in any wording.
+
 Then claim the feature's **worktree** — one branch, one tree:
 
 ```
@@ -51,7 +53,7 @@ An emulator, a device, a fixed port are **exclusive**: a slice holds one until i
 
 When the last slice is green, **land** the branch — re-post the table with `Landing: 🔀 landing`, then `✅ landed` once the fast-forward lands:
 
-1. Rebase `ship/<slug>` onto the **default branch** **inside the worktree** — never merge; history stays linear. It moved while you worked, so expect real conflicts; they are yours to resolve here, where a bad rebase costs nothing.
+1. Rebase `ship/<slug>` onto the **default branch** **inside the worktree** — never merge; history stays linear. It moved while you worked, so expect real conflicts; they are yours to resolve here, where a bad rebase costs nothing. Never `git merge` the default branch into any branch, a slice's included. To catch up, rebase.
 2. Verify green again.
 3. Land on the default branch as a strict fast-forward. Rejection means it moved again: re-rebase, verify green, retry.
 4. Remove the worktree and delete the merged `ship/<slug>` branch.
