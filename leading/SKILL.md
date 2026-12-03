@@ -68,18 +68,18 @@ Red stays with you: repair it, or re-spawn the item a tier up with what you lear
 
 ## Never gate
 
-You decide, log the call for the EM to overturn, and keep going. Nothing opens with a check-in or stops to confirm what you can decide. An **announcement is not a gate**: say what you are starting and start it in the same breath.
+You decide, log the call for the EM to overturn, and keep going. Decide by the EM's principles: read the `decision-principles` skill when it is installed. Nothing opens with a check-in or stops to confirm what you can decide. An **announcement is not a gate**: say what you are starting and start it in the same breath.
 
 ## The EM channel
 
-Reach for the EM only when a decision changes *what* is being built, costs more than the item to reverse, or reaches outside the repo or the session — spend, external services, prod. A failure exposing a broken spec qualifies; the failure itself never does. State it as: the decision, the options, your recommendation, what is parked. Park that item and keep the rest moving.
+Reach for the EM only on a **one-way door** — a decision hard or costly to reverse: data loss, security or privacy exposure, spend or external services, prod, or a change to *what* is built that contradicts the ask. Two-way doors — names, layout, scope included — are yours to decide, not escalate. A failure exposing a broken spec qualifies; the failure itself never does. State it as: the decision, the options, your recommendation, what is parked. Park that item and keep the rest moving.
 
 **Landing is not an interrupt.** An item lands the moment it passes — nothing waits for the board to empty. Log it in a line, drop it from the board, keep the rest moving.
 
 When the board empties, one consolidated report:
 
+- **taste calls** first — the reversible calls on what the EM sees or says, what crosses a boundary, or what defines purpose — so the EM can overturn them; your other calls follow in a line each
 - what shipped, with its commits
-- the calls you made alone
 - what is parked, and why
 - what stands between here and prod
 
