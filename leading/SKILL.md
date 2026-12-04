@@ -44,6 +44,7 @@ A subagent starts blank, so a brief carries everything the item needs and nothin
 - the outcome wanted and how you will know it is done
 - the surrounding decisions already made: vocabulary, an earlier item's shape, the constraint the EM stated an hour ago
 - the **check** to run — whatever proves the item done; for code, the repo's typecheck, test or build — and "finish green; if you cannot, report why instead"
+- when the item checks a claim, ask the subagent to break it: find the case where the claim fails. "Is this safe?" invites a yes.
 
 **Size the model to the item.** Opus when the work turns on **taste** — copy, prompt text, UI, anything a check cannot vouch for. Sonnet for everything else.
 
