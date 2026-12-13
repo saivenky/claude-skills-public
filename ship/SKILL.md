@@ -52,7 +52,7 @@ An emulator, a device, a fixed port are **exclusive**: a slice holds one until i
 - run green in the worktree yourself
 - check the diff against the acceptance criteria, and that tests exercise the behaviour rather than restate it — brief a subagent for this and take back a thin verdict; read the diff yourself only for taste work
 - when a slice is meant to keep behaviour the same (a refactor), compare old and new directly: change one input at a time and check both react the same way. A test that captures a single moment, such as a screenshot or one call, cannot show this.
-- exercise it end-to-end when the slice is user-visible, the cheapest way that proves it, as the repo's `CLAUDE.md` or skill describes
+- exercise every door the change reaches, in the host it runs in — not just the screen the slice was about. List the entry points that execute the changed code and use each once, the cheapest way that proves it, as the repo's `CLAUDE.md` or skill describes: other processes, other apps' hosts, boundary data (empty, one-screen, first run). A shared helper changed is every caller changed.
 
 ## 3. Land
 
